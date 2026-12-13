@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200347-AB00-ClassifyEqualityOfMarkedAndOrdinaryGraphicalStirlingCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b",
+      "source": {
+        "revision": "db8c69c1f3e83841440d077471a94f1b1f9c702f",
+        "path": "README.md",
+        "sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "Section Six, Problem Six dot Four on page twenty-four. Definition Four dot One on page eleven sets the permitted range and specifies the marked labels.",
+        "prior_credit": "The Trureturing project proved the bounded-cycle characterization in Lean for any nonempty marked set. Specializing to the initial marked labels answers the authors’ question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Characterize when the first-kind graphical Stirling counts with and without marked vertices agree for every permitted block count. Prove the following explicit criterion. The equality\n$$s_r(G,k)=s(G,k)\\quad\\text{for every integer } k \\text{ with } r\\le k\\le n$$\nholds if and only if no cycle of length $\\ell$ with $2\\le \\ell\\le n-r+1$ contains two distinct marked vertices.",
+          "title": "When Marked and Ordinary Graphical Stirling Numbers of the First Kind Agree",
+          "value": "The characterization decides equality across the full range of block counts by checking whether a cycle within an explicit length bound meets two marked vertices."
+        },
+        "zh": {
+          "statement": "刻画带标记与普通第一类图斯特林数在所有允许的块数下都相等的图。证明以下具体判据。等式\n$$s_r(G,k)=s(G,k)\\quad\\text{对每个满足 }r\\le k\\le n\\text{ 的整数 }k$$\n成立，当且仅当图中不存在长度 $\\ell$ 满足 $2\\le \\ell\\le n-r+1$ 且含有两个不同标记顶点的环。",
+          "title": "带标记与普通第一类图斯特林数何时相等",
+          "value": "该刻画只需检查给定长度上界内的环是否经过两个标记顶点，即可判断所有允许块数下的计数是否相等。"
+        }
+      }
+    }
+  }
 }
