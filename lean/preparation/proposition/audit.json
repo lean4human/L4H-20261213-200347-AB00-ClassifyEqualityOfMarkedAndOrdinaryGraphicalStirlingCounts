@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero has no admissible mark count. The first and last choices of mark count are both included for positive order.",
+      "clause": "graph-and-marked-labels",
+      "conclusion": "The same graph and set of marked labels enter the counts and the cycle criterion.",
+      "definitions": "Adding one to each finite index value gives the paper labels. Values below the mark count select precisely the first labels.",
+      "dependencies": "Mathlib supplies the finite indices and simple graphs, and the local definition selects the marks by a finite-set filter.",
+      "hypotheses": "The mark count is positive and at most the graph order, as required by Definition Four dot One.",
+      "nonvacuity": "For every positive order there are simple graphs on these labels, and the hypotheses always permit one mark.",
+      "quantifiers": "The target quantifies over every graph order, every simple graph of that order and every permitted mark count.",
+      "scope_and_credit": "Yaqubi and Mirzavaziri specify the labelled graph on page two and its first marked labels in Definition Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two directions of traversing one edge give the same transposition. A singleton needs no adjacency.",
+      "clause": "supported-cycle-orders",
+      "conclusion": "Permutation orbits with their successor maps encode exactly the supported orders. Rotations agree and the two directions of a longer cycle differ.",
+      "definitions": "A fixed point is a singleton, an adjacent pair contributes one transposition, and a longer orbit gives a specified cyclic order.",
+      "dependencies": "Mathlib permutations supply the successor map and simple graph adjacency supplies precisely the support condition at moved vertices.",
+      "hypotheses": "The simple graph must contain each edge to a moved vertex’s successor, including the edge that closes its orbit.",
+      "nonvacuity": "Every graph supports the identity and every edge supports the permutation that exchanges its endpoints and fixes all other vertices.",
+      "quantifiers": "The successor adjacency condition applies to every vertex that the permutation moves.",
+      "scope_and_credit": "Section Two specifies oriented Hamiltonian cycles for longer blocks. Table Two counts the decompositions with one two-cycle by the number of edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At block count equal to the order, only the identity is counted because every block must be a singleton.",
+      "clause": "ordinary-block-count",
+      "conclusion": "The ordinary count is the cardinality of this finite set of supported permutations with the prescribed number of cycles.",
+      "definitions": "The partition of the graph-supported permutation records one part per orbit, including fixed points.",
+      "dependencies": "The definition uses Mathlib finite enumeration and the cardinality of the multiset of permutation partition parts.",
+      "hypotheses": "The finite enumeration keeps precisely the supported permutations with the requested number of partition parts.",
+      "nonvacuity": "Every graph realizes the full block count. A graph with an edge also realizes a decomposition at one fewer block.",
+      "quantifiers": "For each natural block count the finite enumeration ranges over every permutation of the full labelled vertex set.",
+      "scope_and_credit": "The ordinary count is defined in Section Two and used as a coefficient in Definition Two dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one mark the restriction keeps all ordinary permutations. At full block count all vertices have separate singleton blocks.",
+      "clause": "marked-block-count",
+      "conclusion": "Surviving permutations correspond exactly to the supported decompositions in which distinct marks occupy different blocks.",
+      "definitions": "The separation predicate requires two marked vertices in a common orbit to be the same vertex.",
+      "dependencies": "Mathlib SameCycle gives orbit membership, and the second finite-set filter preserves the cyclic-order multiplicities of surviving decompositions.",
+      "hypotheses": "The marked count filters the ordinary permutations at the same graph and block count by this separation predicate.",
+      "nonvacuity": "On three vertices with two adjacent marked vertices, the transposition of those vertices fails the restriction at block count two.",
+      "quantifiers": "The restriction tests every pair of marked vertices against the same-cycle relation in the permutation.",
+      "scope_and_credit": "The marked count follows Definition Four dot One with the cyclic-order convention of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When every vertex is marked the interval has one element, the full block count.",
+      "clause": "all-permitted-block-counts",
+      "conclusion": "The classification’s equality side requires the two counts to agree throughout the entire permitted interval.",
+      "definitions": "The left count applies mark separation and the right count keeps all supported permutations with that block count.",
+      "dependencies": "The equality compares the two target cardinalities on the same graph at the same count.",
+      "hypotheses": "The interval has inclusive endpoints and its positive lower bound makes the natural and integer quantifications coincide.",
+      "nonvacuity": "The upper endpoint is always permitted, and instances can also have smaller permitted block counts where equality fails.",
+      "quantifiers": "Once the graph and marks are fixed, equality is required at every block count between the number of marks and the graph order.",
+      "scope_and_credit": "This is the equality and range in Problem Six dot Four and Definition Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One mark cannot supply the pair. When all vertices are marked, the bound is one and excludes all nontrivial cycles.",
+      "clause": "bounded-cycle-classification",
+      "conclusion": "Both directions are required between equality throughout the permitted interval and absence of a cycle witness.",
+      "definitions": "An IsCycle permutation has one nontrivial orbit, and its support cardinality gives the length of that orbit.",
+      "dependencies": "Mathlib IsCycle and support express the cycle, and the adapter separately cites the fixed Trureturing theorem.",
+      "hypotheses": "The graph supports the witness, and the cycle length is at most the order minus the mark count plus one.",
+      "nonvacuity": "An edgeless graph has no witness. With two marked vertices joined by an edge on three vertices, their two-cycle is a witness.",
+      "quantifiers": "The equivalence excludes an existential witness consisting of a supported cycle and two distinct marked vertices on it.",
+      "scope_and_credit": "The original authors ask for the classification, and Trureturing supplies the explicit bounded-cycle criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba815a9da02d7fb03f6d82139cc1f18df180877727f0e53c4f0449741dade97d",
+  "repository": "lean4human/L4H-20261213-200347-AB00-ClassifyEqualityOfMarkedAndOrdinaryGraphicalStirlingCounts",
+  "reviewer_operation": "site-review-RE254fW9F9bydUzyig5Thn3LbPwBpL4EQFWBOxtvZhw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Six dot Four asks for equality at every block count in the range of Definition Four dot One. The target retains that whole interval and both directions of the classification. The marked count filters the finite set used for the ordinary count, so a difference means a supported decomposition has a cycle through two marks. All other blocks use at least one vertex each, giving the stated length bound whenever the block count is permitted. A supported cycle through two marks within the bound extends by singletons to a decomposition at a permitted block count and fails the mark restriction. The fixed Trureturing theorem certifies this criterion, with the adapter selecting exactly the first marked labels of the paper. Remark Six dot Five gives observations on graph families, while the classification was posed by Yaqubi and Mirzavaziri.",
+  "source_digest": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
+  "target_id": "proposition"
+}
