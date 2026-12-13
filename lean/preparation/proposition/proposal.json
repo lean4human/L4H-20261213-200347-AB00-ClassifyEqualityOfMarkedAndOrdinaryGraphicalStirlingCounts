@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a simple graph on the labelled vertex set $\\{1,\\ldots,n\\}$, and fix $1\\le r\\le n$. The marked vertices are $1,\\ldots,r$.",
+      "id": "graph-and-marked-labels",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) (r : ℕ), 1 ≤ r → r ≤ n →\n    let R := firstGraphicalStirlingMarks n r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A singleton is allowed. An adjacent pair supports one two-cycle, which traverses its edge in both directions. In larger blocks every vertex must be adjacent to its successor, including across the closing edge. Cyclic rotations specify the same order and opposite orientations count separately.",
+      "id": "supported-cycle-orders",
+      "lean_fragment": "def graphicalStirlingSupported {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ v, p v ≠ v → G.Adj v (p v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $s(G,k)$ for the number of decompositions into $k$ supported cyclically ordered blocks.",
+      "id": "ordinary-block-count",
+      "lean_fragment": "noncomputable def graphicalStirlingPermutations {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun p => graphicalStirlingSupported G p ∧ p.partition.parts.card = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $s_r(G,k)$ keeps exactly those decompositions in which the marked vertices lie in distinct blocks.",
+      "id": "marked-block-count",
+      "lean_fragment": "def graphicalStirlingMarksSeparated {n : ℕ} (R : Finset (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ x ∈ R, ∀ y ∈ R, p.SameCycle x y → x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$s_r(G,k)=s(G,k)\\quad\\text{for every integer } k \\text{ with } r\\le k\\le n$$",
+      "id": "all-permitted-block-counts",
+      "lean_fragment": "∀ k : ℕ, r ≤ k → k ≤ n →\n        graphicalStirlingMarkedCount G R k = graphicalStirlingOrdinaryCount G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "holds if and only if no cycle of length $\\ell$ with $2\\le \\ell\\le n-r+1$ contains two distinct marked vertices.",
+      "id": "bounded-cycle-classification",
+      "lean_fragment": "    ((∀ k : ℕ, r ≤ k → k ≤ n →\n        graphicalStirlingMarkedCount G R k = graphicalStirlingOrdinaryCount G k) ↔\n      ¬ ∃ c : Equiv.Perm (Fin n),\n        c.IsCycle ∧ graphicalStirlingSupported G c ∧ c.support.card ≤ n - r + 1 ∧\n          ∃ x ∈ R, ∃ y ∈ R, x ≠ y ∧ x ∈ c.support ∧ y ∈ c.support)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db8c69c1f3e83841440d077471a94f1b1f9c702f",
+  "reading": {
+    "en": {
+      "contribution": "The criterion checks for a supported cycle through two distinct marked vertices with length at most the number of unmarked vertices plus one.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the classification in Problem Six dot Four. Trureturing proved the criterion in Lean for every nonempty mark set, including the initial labels used in the paper.",
+      "motivation": "Marking vertices can remove cycle decompositions from the ordinary first-kind count. The question asks which graphs retain the same count at every permitted number of blocks.",
+      "statement": "Characterize when the first-kind graphical Stirling counts with and without marked vertices agree for every permitted block count. Prove the following explicit criterion. The equality\n$$s_r(G,k)=s(G,k)\\quad\\text{for every integer } k \\text{ with } r\\le k\\le n$$\nholds if and only if no cycle of length $\\ell$ with $2\\le \\ell\\le n-r+1$ contains two distinct marked vertices.",
+      "title": "When Marked and Ordinary Graphical Stirling Numbers of the First Kind Agree"
+    },
+    "zh": {
+      "contribution": "判据检查是否存在一个经过两个不同标记顶点的合法环，且长度至多为未标记顶点数加一。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 在第六节第四题提出分类问题。Trureturing 在 Lean 中为任意非空标记集证明了环判据，涵盖论文所用的最先标号顶点。",
+      "motivation": "标记顶点必须分属不同的循环块，因此带标记计数可能小于普通第一类图斯特林数。原题询问哪些图在每个允许的块数下都保持两个计数相等。",
+      "statement": "刻画带标记与普通第一类图斯特林数在所有允许的块数下都相等的图。证明以下具体判据。等式\n$$s_r(G,k)=s(G,k)\\quad\\text{对每个满足 }r\\le k\\le n\\text{ 的整数 }k$$\n成立，当且仅当图中不存在长度 $\\ell$ 满足 $2\\le \\ell\\le n-r+1$ 且含有两个不同标记顶点的环。",
+      "title": "带标记与普通第一类图斯特林数何时相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-200347-AB00-ClassifyEqualityOfMarkedAndOrdinaryGraphicalStirlingCounts",
+  "review_scope": {
+    "boundary_cases": "One mark cannot violate separation. When all vertices are marked, the only permitted block count is the order and the obstruction cannot occur. A supported two-cycle uses a single edge in both directions.",
+    "correspondence": {
+      "conclusion": "Equality throughout the range holds exactly when no supported nontrivial cycle through two distinct marked vertices has length at most the order minus the mark count plus one.",
+      "correspondence": "Taking permutation orbits with their successor maps and assembling the disjoint block successors are inverse operations preserving the number of blocks and separation of marked vertices.",
+      "definitions": "Section Two gives the supported cyclic orders, and Definition Four dot One adds separation of the first marked labels. The two finite-set counts preserve those orders and the mark restriction.",
+      "hypotheses": "The graph is simple with labelled vertices. The mark count is positive and at most the order, and permitted block counts run from the mark count through the order.",
+      "reviewer": "site-review-RE254fW9F9bydUzyig5Thn3LbPwBpL4EQFWBOxtvZhw",
+      "scope": "The equivalence gives the complete graph classification of Problem Six dot Four. The three preceding conjectures are separate questions about planarity, chordality and monotonicity in the mark count.",
+      "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri ask for a classification of graphs with equality at all permitted block counts in Problem Six dot Four on page twenty-four of the first preprint version."
+    },
+    "dependencies": "The frozen target uses Mathlib simple graphs, finite sets and permutations. The fixed Trureturing theorem takes any nonempty mark set. The adapter specializes it using the cardinality of the initial labels.",
+    "domains": "The target covers every simple graph with a finite labelled vertex set of positive order. The mark count, block count and cycle support size are natural numbers.",
+    "nonvacuity": "The block count interval always contains the graph order. Edgeless graphs satisfy the equivalence with both sides true. On three vertices, an edge joining two marked vertices supplies an obstruction at block count two.",
+    "preparer": "site-publication-db8c69c1f3e83841440d077471a94f1b1f9c702f",
+    "reviewer": "site-review-RE254fW9F9bydUzyig5Thn3LbPwBpL4EQFWBOxtvZhw",
+    "source_sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
+    "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "Section Six, Problem Six dot Four on page twenty-four. Definition Four dot One on page eleven sets the permitted range and specifies the marked labels.",
+    "path": "README.md",
+    "prior_credit": "The Trureturing project proved the bounded-cycle characterization in Lean for any nonempty marked set. Specializing to the initial marked labels answers the authors’ question.",
+    "revision": "db8c69c1f3e83841440d077471a94f1b1f9c702f",
+    "sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c"
+  },
+  "source_digest": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
+  "sources": {
+    "README.md": {
+      "sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\ndef firstGraphicalStirlingMarks (n r : ℕ) : Finset (Fin n) :=\n  Finset.univ.filter fun v => v.val < r\n\ndef graphicalStirlingSupported {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ v, p v ≠ v → G.Adj v (p v)\n\nnoncomputable def graphicalStirlingPermutations {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun p => graphicalStirlingSupported G p ∧ p.partition.parts.card = k\n\ndef graphicalStirlingMarksSeparated {n : ℕ} (R : Finset (Fin n))\n    (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ x ∈ R, ∀ y ∈ R, p.SameCycle x y → x = y\n\nnoncomputable def graphicalStirlingOrdinaryCount {n : ℕ} (G : SimpleGraph (Fin n))\n    (k : ℕ) : ℕ :=\n  (graphicalStirlingPermutations G k).card\n\nnoncomputable def graphicalStirlingMarkedCount {n : ℕ} (G : SimpleGraph (Fin n))\n    (R : Finset (Fin n)) (k : ℕ) : ℕ :=\n  ((graphicalStirlingPermutations G k).filter (graphicalStirlingMarksSeparated R)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (r : ℕ), 1 ≤ r → r ≤ n →\n    let R := firstGraphicalStirlingMarks n r\n    ((∀ k : ℕ, r ≤ k → k ≤ n →\n        graphicalStirlingMarkedCount G R k = graphicalStirlingOrdinaryCount G k) ↔\n      ¬ ∃ c : Equiv.Perm (Fin n),\n        c.IsCycle ∧ graphicalStirlingSupported G c ∧ c.support.card ≤ n - r + 1 ∧\n          ∃ x ∈ R, ∃ y ∈ R, x ≠ y ∧ x ∈ c.support ∧ y ∈ c.support)\n",
+    "state": "preparing",
+    "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b"
+  },
+  "target_id": "proposition"
+}

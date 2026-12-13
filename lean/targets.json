@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b",
-      "source": {
-        "revision": "db8c69c1f3e83841440d077471a94f1b1f9c702f",
-        "path": "README.md",
-        "sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
-        "authors": [
-          "Daniel Yaqubi",
-          "Madjid Mirzavaziri"
-        ],
-        "locator": "Section Six, Problem Six dot Four on page twenty-four. Definition Four dot One on page eleven sets the permitted range and specifies the marked labels.",
-        "prior_credit": "The Trureturing project proved the bounded-cycle characterization in Lean for any nonempty marked set. Specializing to the initial marked labels answers the authors’ question."
-      },
       "reading": {
         "en": {
           "statement": "Characterize when the first-kind graphical Stirling counts with and without marked vertices agree for every permitted block count. Prove the following explicit criterion. The equality\n$$s_r(G,k)=s(G,k)\\quad\\text{for every integer } k \\text{ with } r\\le k\\le n$$\nholds if and only if no cycle of length $\\ell$ with $2\\le \\ell\\le n-r+1$ contains two distinct marked vertices.",
@@ -36,7 +23,44 @@
           "title": "带标记与普通第一类图斯特林数何时相等",
           "value": "该刻画只需检查给定长度上界内的环是否经过两个标记顶点，即可判断所有允许块数下的计数是否相等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One mark cannot violate separation. When all vertices are marked, the only permitted block count is the order and the obstruction cannot occur. A supported two-cycle uses a single edge in both directions.",
+        "correspondence": {
+          "conclusion": "Equality throughout the range holds exactly when no supported nontrivial cycle through two distinct marked vertices has length at most the order minus the mark count plus one.",
+          "correspondence": "Taking permutation orbits with their successor maps and assembling the disjoint block successors are inverse operations preserving the number of blocks and separation of marked vertices.",
+          "definitions": "Section Two gives the supported cyclic orders, and Definition Four dot One adds separation of the first marked labels. The two finite-set counts preserve those orders and the mark restriction.",
+          "hypotheses": "The graph is simple with labelled vertices. The mark count is positive and at most the order, and permitted block counts run from the mark count through the order.",
+          "reviewer": "site-review-RE254fW9F9bydUzyig5Thn3LbPwBpL4EQFWBOxtvZhw",
+          "scope": "The equivalence gives the complete graph classification of Problem Six dot Four. The three preceding conjectures are separate questions about planarity, chordality and monotonicity in the mark count.",
+          "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri ask for a classification of graphs with equality at all permitted block counts in Problem Six dot Four on page twenty-four of the first preprint version."
+        },
+        "dependencies": "The frozen target uses Mathlib simple graphs, finite sets and permutations. The fixed Trureturing theorem takes any nonempty mark set. The adapter specializes it using the cardinality of the initial labels.",
+        "domains": "The target covers every simple graph with a finite labelled vertex set of positive order. The mark count, block count and cycle support size are natural numbers.",
+        "evidence": {
+          "audit_sha256": "85b7a8e04961bb2acbeba88eb1691ffd738fe9ad2a9a554d2df1f75a01629e1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba815a9da02d7fb03f6d82139cc1f18df180877727f0e53c4f0449741dade97d"
+        },
+        "nonvacuity": "The block count interval always contains the graph order. Edgeless graphs satisfy the equivalence with both sides true. On three vertices, an edge joining two marked vertices supplies an obstruction at block count two.",
+        "preparer": "site-publication-db8c69c1f3e83841440d077471a94f1b1f9c702f",
+        "reviewer": "site-review-RE254fW9F9bydUzyig5Thn3LbPwBpL4EQFWBOxtvZhw",
+        "source_sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c",
+        "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b"
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "Section Six, Problem Six dot Four on page twenty-four. Definition Four dot One on page eleven sets the permitted range and specifies the marked labels.",
+        "path": "README.md",
+        "prior_credit": "The Trureturing project proved the bounded-cycle characterization in Lean for any nonempty marked set. Specializing to the initial marked labels answers the authors’ question.",
+        "revision": "db8c69c1f3e83841440d077471a94f1b1f9c702f",
+        "sha256": "bd768505eabb6c199b5d351dc9f32be7fc8463b654aefe84286ac9d54f00996c"
+      },
+      "state": "ready",
+      "target_digest": "5851d1ab21b8abc2f80923fbe7e8939fe423b05df7d227fbdeb23b2c8c63ff9b"
     }
   }
 }
